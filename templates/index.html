@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Warehouse Fulfillment</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 15px;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px #0001;
+        }
+
+        h1 { color: #17365d; }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: bold;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccd3dd;
+            border-radius: 6px;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 13px 24px;
+            border: 0;
+            border-radius: 6px;
+            background: #1769aa;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover { background: #104d80; }
+
+        .subtitle { color: #64748b; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Warehouse Management</h1>
+    <p class="subtitle">
+        Search products, inventory and customer orders.
+    </p>
+
+    <form action="/search" method="POST">
+
+        <label>Product Name</label>
+        <input name="product_name" type="text">
+
+        <label>Product SKU</label>
+        <input name="sku" type="text">
+
+        <label>Warehouse</label>
+        <input name="warehouse" type="text">
+
+        <label>Customer Email</label>
+        <input name="email" type="text">
+
+        <label>Order Status</label>
+        <input name="status" type="text">
+
+        <button type="submit">Search Database</button>
+        
+    </form>
+
+</div>
+</body>
+</html>
