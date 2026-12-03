@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Warehouse Search Results</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            padding: 25px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 11px;
+            text-align: left;
+        }
+
+        th {
+            background: #1769aa;
+            color: white;
+        }
+
+        tr:nth-child(even) { background: #f1f5f9; }
+
+        a { display: inline-block; margin-top: 20px; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>Warehouse Search Results</h2>
+    <p>{{ version }}</p>
+
+    {% if error %}
+        <p>{{ error }}</p>
+
+    {% elif results %}
+
+    <table>
+        <thead>
+        <tr>
+            <th>Product</th>
+            <th>SKU</th>
+            <th>Warehouse</th>
+            <th>Inventory</th>
+            <th>Customer</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Order Qty</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        {% for row in results %}
+        <tr>
+            <td>{{ row.product_name or '' }}</td>
+            <td>{{ row.sku or '' }}</td>
+            <td>{{ row.warehouse_name or '' }}</td>
+            <td>{{ row.inventory_quantity if row.inventory_quantity is not none else '' }}</td>
+            <td>{{ row.customer_name or '' }}</td>
+            <td>{{ row.customer_email or '' }}</td>
+            <td>{{ row.order_status or '' }}</td>
+            <td>{{ row.ordered_quantity if row.ordered_quantity is not none else '' }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+        <p>No matching records found.</p>
+    {% endif %}
+
+    <a href="/">Back to Search</a>
+
+</div>
+</body>
+</html>
