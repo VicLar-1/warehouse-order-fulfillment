@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SQL Injection Demonstration</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            padding: 30px;
+        }
+        main {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        input {
+            width: 95%;
+            padding: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 15px;
+        }
+        pre {
+            padding: 15px;
+            background: #edf1f5;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+<body>
+<main>
+
+    <h1>SQL Injection Demonstration</h1>
+
+    <p>
+        This educational simulator illustrates why directly
+        concatenating user input into SQL is unsafe.
+        It does not execute the constructed query.
+    </p>
+
+    <form method="POST">
+        <label>Product Search Input</label>
+        <input name="product_name"
+               value="{{ example_input }}"
+               maxlength="100">
+        <button type="submit">Compare SQL Construction</button>
+    </form>
+
+    {% if unsafe_preview %}
+
+        <h3>Unsafe SQL construction (display only)</h3>
+        <pre>{{ unsafe_preview }}</pre>
+
+        <h3>Secure parameterized query</h3>
+        <pre>{{ safe_query }}</pre>
+
+        <p>
+            The secure version supplies the user's value
+            separately as a parameter. It cannot change
+            the SQL statement structure.
+        </p>
+
+    {% endif %}
+
+    <a href="http://127.0.0.1:5000/">Open secure application</a>
+
+</main>
+</body>
+</html>
